@@ -427,8 +427,9 @@
 
     .d {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px
+      gap: 6px 8px
     }
 
     .tag {
@@ -1293,10 +1294,10 @@
           autocomplete="off"></label>
       <div class="g2">
         <label>Área<select name="area">
-            <option>Comercial</option>
-            <option>Produto</option>
-            <option>Operações</option>
-            <option>Jurídico</option>
+            <option>Administração e Custódia</option>
+            <option>Securitizadora</option>
+            <option>Gestão de Fundos</option>
+            <option>Investment Services</option>
           </select></label>
         <label>Responsável<select name="owner">
             <option>Ana Souza</option>
@@ -1420,7 +1421,8 @@
             aria-controls="cd-panel-files">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+              <path
+                d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
             </svg>
             Anexos
             <span class="cd-pill-badge" id="cd-files-count" hidden>0</span>
@@ -1487,8 +1489,8 @@
             <div class="cd-checklist" id="cd-checklist"></div>
             <div class="cd-chk-add">
               <span class="cd-chk-add-circle" aria-hidden="true"></span>
-              <input type="text" id="cd-chk-new" placeholder="Adicione etapas para concluir esta tarefa"
-                maxlength="120" autocomplete="off">
+              <input type="text" id="cd-chk-new" placeholder="Adicione etapas para concluir esta tarefa" maxlength="120"
+                autocomplete="off">
             </div>
           </section>
 
@@ -1580,28 +1582,28 @@
         columns: [
           {
             name: "A fazer", cards: [
-              card("Preparar proposta para novo cliente", "Comercial", "10/12", "Diego Rocha", "mid"),
-              card("Mapear campos da API de cobrança", "Produto", "15/12", "Bruno Lima", "low"),
-              card("Enviar relatório mensal aos cotistas", "Operações", "30/11", "Ana Souza", "high", true),
-              card("Agendar reunião trimestral com parceiros", "Comercial", "18/12", "Diego Rocha", "low"),
+              card("Preparar proposta para novo cliente", "Investment Services", "10/12", "Diego Rocha", "mid"),
+              card("Mapear campos da API de cobrança", "Securitizadora", "15/12", "Bruno Lima", "low"),
+              card("Enviar relatório mensal aos cotistas", "Gestão de Fundos", "30/11", "Ana Souza", "high", true),
+              card("Agendar reunião trimestral com parceiros", "Investment Services", "18/12", "Diego Rocha", "low"),
             ]
           },
           {
             name: "Em andamento", cards: [
-              card("Conciliar recebíveis de novembro", "Operações", "03/12", "Ana Souza", "high"),
-              card("Atualizar painel de carteira", "Produto", "08/12", "Bruno Lima", "mid"),
+              card("Conciliar recebíveis de novembro", "Administração e Custódia", "03/12", "Ana Souza", "high"),
+              card("Atualizar painel de carteira", "Gestão de Fundos", "08/12", "Bruno Lima", "mid"),
             ]
           },
           {
             name: "Em revisão", cards: [
-              card("Revisar minuta do contrato de cessão", "Jurídico", "02/12", "Carla Dias", "high"),
-              card("Validar checklist de onboarding", "Operações", "04/12", "Carla Dias", "mid"),
+              card("Revisar minuta do contrato de cessão", "Securitizadora", "02/12", "Carla Dias", "high"),
+              card("Validar checklist de onboarding", "Investment Services", "04/12", "Carla Dias", "mid"),
             ]
           },
           {
             name: "Concluído", done: true, cards: [
-              card("Fechar fluxo de aprovação de pagamentos", "Produto", "27/11", "Diego Rocha", "mid"),
-              card("Atualizar política de privacidade", "Jurídico", "20/11", "Carla Dias", "low"),
+              card("Fechar fluxo de aprovação de pagamentos", "Administração e Custódia", "27/11", "Diego Rocha", "mid"),
+              card("Atualizar política de privacidade", "Gestão de Fundos", "20/11", "Carla Dias", "low"),
             ]
           },
         ],
@@ -1964,7 +1966,7 @@
     const cdFilesCount = $("#cd-files-count");
     const cdFileForm = $("#cd-file-form");
 
-    const AREAS = ["Comercial", "Produto", "Operações", "Jurídico"];
+    const AREAS = ["Administração e Custódia", "Securitizadora", "Gestão de Fundos", "Investment Services"];
     const STATUS_LABELS = ["Não iniciado", "Em andamento", "Em revisão", "Concluído"];
     let activeCard = null;
 

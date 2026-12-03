@@ -340,15 +340,6 @@
       overflow-x: auto
     }
 
-    .empty {
-      flex: 1;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      color: var(--meta);
-      font: 500 14px var(--f-display)
-    }
-
     .col {
       flex: 1 0 250px;
       min-width: 0;
@@ -766,7 +757,6 @@
   <main>
     <div class="board" id="board-tarefas"></div>
     <div class="board" id="board-zeragem" hidden></div>
-    <p class="empty" id="board-soon" hidden>Esta área ainda não está disponível.</p>
   </main>
 
   <dialog id="new-dialog" aria-labelledby="new-title">
@@ -986,16 +976,15 @@
 
     /* ===== Abas do hub ===== */
     $$(".hub-tabs button").forEach((btn) => btn.addEventListener("click", () => {
+      const view = VIEWS[btn.dataset.tab];
+      if (!view) return;
       tab = btn.dataset.tab;
-      const view = VIEWS[tab]; // abas sem tela ainda mostram o aviso de "indisponível"
       $$(".hub-tabs button").forEach((b) => b === btn ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
       Object.values(VIEWS).forEach((v) => { v.board.hidden = v !== view; });
-      $("#board-soon").hidden = !!view;
-      $("#new").hidden = !view?.canCreate;
-      $("h1").textContent = view ? view.title : btn.textContent;
-      const label = view ? view.searchLabel : "Buscar";
-      search.placeholder = label;
-      search.setAttribute("aria-label", label);
+      $("#new").hidden = !view.canCreate;
+      $("h1").textContent = view.title;
+      search.placeholder = view.searchLabel;
+      search.setAttribute("aria-label", view.searchLabel);
       applyFilters();
       update();
     }));

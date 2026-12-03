@@ -397,7 +397,7 @@
       border-radius: 9px;
       background: var(--card);
       box-shadow: 0 1px 2px rgba(25, 60, 50, .14);
-      cursor: grab;
+      cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
       -webkit-user-drag: none;
@@ -644,6 +644,531 @@
       outline-offset: 1px
     }
 
+    /* popup de detalhes do card (estilo Planner) */
+    #card-dialog {
+      width: min(680px, calc(100vw - 32px));
+      max-height: min(88dvh, 800px);
+      overflow: hidden
+    }
+
+    .cd-wrap {
+      display: flex;
+      flex-direction: column;
+      max-height: min(88dvh, 800px)
+    }
+
+    .cd-top {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent)
+    }
+
+    .cd-crumb {
+      font: 500 12.5px var(--f-display);
+      color: var(--meta)
+    }
+
+    .cd-icon-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--meta);
+      display: grid;
+      place-items: center;
+      cursor: pointer
+    }
+
+    .cd-icon-btn:hover {
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      color: var(--ink)
+    }
+
+    .cd-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 18px 22px 22px
+    }
+
+    .cd-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .cd-check {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 1.8px solid var(--meta);
+      border-radius: 50%;
+      background: transparent;
+      color: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s
+    }
+
+    .cd-check:hover {
+      border-color: var(--accent)
+    }
+
+    .cd-check[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--on-accent)
+    }
+
+    .cd-title-input {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 8px;
+      margin: -4px -8px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      font: 500 20px/1.3 var(--f-display)
+    }
+
+    .cd-title-input:hover {
+      border-color: color-mix(in srgb, var(--ink) 16%, transparent)
+    }
+
+    .cd-title-input:focus {
+      outline: 0;
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--ink) 4%, transparent)
+    }
+
+    .cd-sub {
+      margin: 4px 0 0 34px;
+      font-size: 12px;
+      color: var(--meta)
+    }
+
+    .cd-meta-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .cd-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 32px;
+      color: var(--meta);
+      font-size: 13.5px
+    }
+
+    .cd-meta-row svg {
+      flex: none
+    }
+
+    .cd-meta-label {
+      color: var(--meta);
+      font-size: 13px
+    }
+
+    .cd-inline-select,
+    .cd-inline-input {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--ink) 5%, transparent);
+      color: var(--ink);
+      font: 500 13px var(--f-display)
+    }
+
+    .cd-inline-select:hover,
+    .cd-inline-input:hover {
+      border-color: var(--line)
+    }
+
+    .cd-inline-select option {
+      background: var(--card);
+      color: var(--ink)
+    }
+
+    .cd-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .cd-pill {
+      height: 34px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      color: var(--ink);
+      font: 500 13px var(--f-display);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer
+    }
+
+    .cd-pill[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--on-accent)
+    }
+
+    .cd-pill-badge {
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: color-mix(in srgb, currentColor 18%, transparent);
+      font-size: 11px;
+      line-height: 1.3
+    }
+
+    .cd-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font: 500 12px var(--f-display);
+      color: var(--meta)
+    }
+
+    .cd-control {
+      height: 39px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent
+    }
+
+    .cd-control:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px
+    }
+
+    .cd-control select,
+    .cd-control input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 13.5px var(--f-body)
+    }
+
+    .cd-control option {
+      background: var(--card);
+      color: var(--ink)
+    }
+
+    .cd-dot {
+      flex: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--meta)
+    }
+
+    .cd-dot[data-tone="high"] {
+      background: #c8473d
+    }
+
+    .cd-dot[data-tone="mid"] {
+      background: #d9a21b
+    }
+
+    .cd-dot[data-tone="low"],
+    .cd-dot[data-tone="done"] {
+      background: #2daa82
+    }
+
+    .cd-dot[data-tone="open"] {
+      width: 11px;
+      height: 11px;
+      border: 1.6px solid var(--meta);
+      background: transparent
+    }
+
+    .cd-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .cd-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px
+    }
+
+    .cd-sec-head h3 {
+      margin: 0;
+      font: 500 14px var(--f-display);
+      color: var(--ink)
+    }
+
+    .cd-sec-count {
+      font: 500 12px var(--f-display);
+      color: var(--meta)
+    }
+
+    .cd-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .cd-chk-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 6px;
+      border-radius: 7px
+    }
+
+    .cd-chk-row:hover {
+      background: color-mix(in srgb, var(--ink) 5%, transparent)
+    }
+
+    .cd-chk-box {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border: 1.6px solid var(--meta);
+      border-radius: 50%;
+      background: transparent;
+      color: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer
+    }
+
+    .cd-chk-box[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--on-accent)
+    }
+
+    .cd-chk-text {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      padding: 2px 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 13.5px var(--f-body);
+      outline: 0
+    }
+
+    .cd-chk-row.is-done .cd-chk-text {
+      text-decoration: line-through;
+      color: var(--meta)
+    }
+
+    .cd-chk-del {
+      opacity: 0;
+      width: 24px;
+      height: 24px
+    }
+
+    .cd-chk-row:hover .cd-chk-del,
+    .cd-chk-row:focus-within .cd-chk-del {
+      opacity: 1
+    }
+
+    .cd-chk-add {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 6px
+    }
+
+    .cd-chk-add-circle {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      border: 1.6px dashed color-mix(in srgb, var(--meta) 65%, transparent);
+      border-radius: 50%
+    }
+
+    .cd-chk-add input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      padding: 4px 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 13.5px var(--f-body);
+      outline: 0
+    }
+
+    .cd-chk-add input::placeholder {
+      color: var(--meta)
+    }
+
+    .cd-notes-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    .cd-notes-box:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px
+    }
+
+    .cd-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 8px;
+      border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+      background: color-mix(in srgb, var(--ink) 4%, transparent)
+    }
+
+    .cd-tool {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--meta);
+      font: 600 13px var(--f-display);
+      display: grid;
+      place-items: center;
+      cursor: pointer
+    }
+
+    .cd-tool:hover {
+      background: color-mix(in srgb, var(--ink) 10%, transparent);
+      color: var(--ink)
+    }
+
+    .cd-tool-sep {
+      width: 1px;
+      height: 16px;
+      margin: 0 4px;
+      background: color-mix(in srgb, var(--ink) 16%, transparent)
+    }
+
+    .cd-notes-editor {
+      min-height: 92px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 10px 12px;
+      color: var(--ink);
+      font: 400 14px/1.55 var(--f-body);
+      outline: 0
+    }
+
+    .cd-notes-editor:empty::before {
+      content: attr(data-placeholder);
+      color: var(--meta);
+      pointer-events: none
+    }
+
+    .cd-files {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .cd-file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .cd-file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+      border-radius: 9px;
+      background: color-mix(in srgb, var(--ink) 3%, transparent)
+    }
+
+    .cd-file-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .cd-file-name {
+      font: 500 13.5px var(--f-display);
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .cd-file-meta {
+      font-size: 12px;
+      color: var(--meta);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .cd-file-add {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center
+    }
+
+    .cd-file-add input {
+      flex: 1 1 160px;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      font: 400 13.5px var(--f-body)
+    }
+
+    .cd-empty-files {
+      margin: 8px 0;
+      font-size: 13px;
+      color: var(--meta)
+    }
+
+    .cd-foot {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 22px;
+      border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+      font-size: 12px;
+      color: var(--meta)
+    }
+
     /* aviso de confirmação */
     .toast {
       position: fixed;
@@ -824,6 +1349,204 @@
     </form>
   </dialog>
 
+  <dialog id="card-dialog" aria-labelledby="cd-title">
+    <div class="cd-wrap">
+      <div class="cd-top">
+        <span class="cd-crumb" id="cd-crumb">Tarefas do time</span>
+        <button type="button" class="cd-icon-btn" data-close aria-label="Fechar detalhes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="cd-body">
+        <div>
+          <div class="cd-title-row">
+            <button type="button" class="cd-check" id="cd-done-btn" aria-pressed="false"
+              aria-label="Marcar como concluída">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </button>
+            <input type="text" class="cd-title-input" id="cd-title" maxlength="100" aria-label="Título do card">
+          </div>
+          <p class="cd-sub" id="cd-sub"></p>
+        </div>
+
+        <div class="cd-meta-rows">
+          <div class="cd-meta-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+              <line x1="7" y1="7" x2="7.01" y2="7" />
+            </svg>
+            <span class="cd-meta-label" id="cd-tag-label">Rótulo</span>
+            <select class="cd-inline-select" id="cd-tag-select" aria-label="Área ou rótulo"></select>
+            <input type="text" class="cd-inline-input" id="cd-tag-input" aria-label="Valor ou status da carteira" hidden>
+          </div>
+          <div class="cd-meta-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="19" y1="8" x2="19" y2="14" />
+              <line x1="22" y1="11" x2="16" y2="11" />
+            </svg>
+            <span class="av" id="cd-owner-av"></span>
+            <select class="cd-inline-select" id="cd-owner" aria-label="Responsável">
+              <option>Ana Souza</option>
+              <option>Bruno Lima</option>
+              <option>Carla Dias</option>
+              <option>Diego Rocha</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cd-pills" role="tablist" aria-label="Seções do card">
+          <button type="button" class="cd-pill" role="tab" id="cd-tab-details" aria-selected="true"
+            aria-controls="cd-panel-details">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            Detalhes da tarefa
+          </button>
+          <button type="button" class="cd-pill" role="tab" id="cd-tab-files" aria-selected="false"
+            aria-controls="cd-panel-files">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+            </svg>
+            Anexos
+            <span class="cd-pill-badge" id="cd-files-count" hidden>0</span>
+          </button>
+        </div>
+
+        <div id="cd-panel-details" class="cd-sec" style="gap:16px">
+          <div class="g2">
+            <label class="cd-field">Status
+              <div class="cd-control">
+                <span class="cd-dot" id="cd-status-dot"></span>
+                <select id="cd-status"></select>
+              </div>
+            </label>
+            <label class="cd-field">Prioridade
+              <div class="cd-control">
+                <span class="cd-dot" id="cd-prio-dot"></span>
+                <select id="cd-prio">
+                  <option value="high">Alta</option>
+                  <option value="mid">Média</option>
+                  <option value="low">Baixa</option>
+                </select>
+              </div>
+            </label>
+            <label class="cd-field">Data de início
+              <div class="cd-control">
+                <input type="date" id="cd-start">
+              </div>
+            </label>
+            <label class="cd-field">Data de conclusão
+              <div class="cd-control">
+                <input type="date" id="cd-due">
+              </div>
+            </label>
+            <label class="cd-field">Repetir
+              <div class="cd-control">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="17 1 21 5 17 9" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+                <select id="cd-repeat">
+                  <option value="none">Não se repete</option>
+                  <option value="daily">Diariamente</option>
+                  <option value="weekly">Semanalmente</option>
+                  <option value="monthly">Mensalmente</option>
+                </select>
+              </div>
+            </label>
+            <label class="cd-field">Bucket
+              <div class="cd-control">
+                <select id="cd-bucket"></select>
+              </div>
+            </label>
+          </div>
+
+          <section class="cd-sec">
+            <div class="cd-sec-head">
+              <h3>Lista de verificação</h3>
+              <span class="cd-sec-count" id="cd-chk-count"></span>
+            </div>
+            <div class="cd-checklist" id="cd-checklist"></div>
+            <div class="cd-chk-add">
+              <span class="cd-chk-add-circle" aria-hidden="true"></span>
+              <input type="text" id="cd-chk-new" placeholder="Adicione etapas para concluir esta tarefa"
+                maxlength="120" autocomplete="off">
+            </div>
+          </section>
+
+          <section class="cd-sec">
+            <div class="cd-sec-head">
+              <h3>Anotações</h3>
+            </div>
+            <div class="cd-notes-box">
+              <div class="cd-toolbar" role="toolbar" aria-label="Formatação das anotações">
+                <button type="button" class="cd-tool" data-cmd="bold" title="Negrito"><b>B</b></button>
+                <button type="button" class="cd-tool" data-cmd="italic" title="Itálico"><i>I</i></button>
+                <button type="button" class="cd-tool" data-cmd="underline" title="Sublinhado"><u>U</u></button>
+                <button type="button" class="cd-tool" data-cmd="strikeThrough" title="Tachado"><s>S</s></button>
+                <span class="cd-tool-sep" aria-hidden="true"></span>
+                <button type="button" class="cd-tool" data-cmd="insertUnorderedList" title="Lista com marcadores">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="9" y1="6" x2="20" y2="6" />
+                    <line x1="9" y1="12" x2="20" y2="12" />
+                    <line x1="9" y1="18" x2="20" y2="18" />
+                    <circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none" />
+                    <circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none" />
+                    <circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none" />
+                  </svg>
+                </button>
+                <button type="button" class="cd-tool" data-cmd="insertOrderedList" title="Lista numerada">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="10" y1="6" x2="21" y2="6" />
+                    <line x1="10" y1="12" x2="21" y2="12" />
+                    <line x1="10" y1="18" x2="21" y2="18" />
+                    <path d="M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
+                  </svg>
+                </button>
+              </div>
+              <div class="cd-notes-editor" id="cd-notes" contenteditable="true"
+                data-placeholder="Digite uma descrição ou adicione anotações aqui"></div>
+            </div>
+          </section>
+        </div>
+
+        <div id="cd-panel-files" class="cd-files" hidden>
+          <div class="cd-file-list" id="cd-file-list"></div>
+          <form class="cd-file-add" id="cd-file-form">
+            <input type="text" name="name" placeholder="Nome do anexo ou documento" required maxlength="80"
+              autocomplete="off">
+            <input type="url" name="url" placeholder="Link (opcional, ex.: https://...)" autocomplete="off">
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="cd-foot">
+        <span id="cd-saved-msg">Alterações salvas automaticamente</span>
+        <button type="button" class="btn btn-ghost" data-close>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden>
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2daa82" stroke-width="2.4"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -991,6 +1714,7 @@
 
     /* ===== Arrastar e soltar (mouse, toque e caneta) ===== */
     let drag = null;
+    let justDragged = false;
 
     function startDrag(d) {
       d.active = true;
@@ -1027,6 +1751,8 @@
       if (!drag) return;
       clearTimeout(drag.timer);
       if (drag.active) {
+        justDragged = true;
+        setTimeout(() => { justDragged = false; }, 0);
         drag.ghost.remove();
         drag.card.classList.remove("ph");
         document.body.classList.remove("dragging");
@@ -1061,10 +1787,22 @@
     addEventListener("pointercancel", endDrag);
     document.addEventListener("touchmove", (e) => { if (drag?.active) e.preventDefault(); }, { passive: false });
 
-    /* teclado: Alt + setas move o card focado */
+    /* teclado: Enter/Espaço abre detalhes; Alt + setas move o card focado */
+    main.addEventListener("click", (e) => {
+      if (justDragged) return;
+      const el = e.target.closest(".card");
+      if (el) openCardDialog(el);
+    });
+
     main.addEventListener("keydown", (e) => {
       const el = e.target.closest(".card");
-      if (!el || !e.altKey) return;
+      if (!el) return;
+      if (!e.altKey && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        openCardDialog(el);
+        return;
+      }
+      if (!e.altKey) return;
       const col = el.closest(".col");
       const cols = [...col.parentElement.children];
       const list = col.querySelector(".list");
@@ -1107,14 +1845,415 @@
       const due = parseDue(f.due);
       const list = VIEWS.tarefas.board.children[+f.status].querySelector(".list");
       list.insertAdjacentHTML("beforeend", cardHTML({ title: f.title.trim(), tag: f.area, due: due.label, owner: f.owner, prio: f.prio, late: due.late }));
+      const created = list.lastElementChild;
+      CARD_META.set(created, {
+        createdBy: f.owner,
+        updatedLabel: "Criado agora mesmo",
+        startDate: new Date().toISOString().slice(0, 10),
+        dueDate: f.due || "",
+        repeat: "none",
+        checklist: [],
+        notes: "",
+        attachments: [],
+      });
       search.value = "";
       ownerFilter.value = "";
       applyFilters();
       update();
       newDialog.close();
-      const created = list.lastElementChild;
       created.scrollIntoView({ block: "nearest" });
       created.focus();
+    });
+
+    /* ===== Detalhes do card (modal estilo Planner) ===== */
+    const CARD_META = new WeakMap();
+    const YEAR = new Date().getFullYear();
+    const shortToIso = (br) => {
+      const m = /^(\d{2})\/(\d{2})$/.exec(br || "");
+      return m ? `${YEAR}-${m[2]}-${m[1]}` : "";
+    };
+    const SEED_DETAILS = {
+      "preparar-proposta-para-novo-cliente": {
+        startDate: `${YEAR}-12-01`,
+        notes: "Consolidar condições comerciais, taxas de estruturação e cronograma de implantação.",
+        checklist: [
+          { text: "Levantar volume mensal estimado com o cliente", done: true },
+          { text: "Validar tabela de taxas com Operações", done: false },
+          { text: "Enviar PDF final para aprovação", done: false },
+        ],
+      },
+      "mapear-campos-da-api-de-cobranca": {
+        startDate: `${YEAR}-12-02`,
+        notes: "Alinhar payload de boletos e webhooks de liquidação com o time de engenharia.",
+        checklist: [
+          { text: "Revisar documentação v2 do parceiro", done: true },
+          { text: "Mapear códigos de retorno e baixas", done: false },
+        ],
+      },
+      "enviar-relatorio-mensal-aos-cotistas": {
+        startDate: `${YEAR}-11-25`,
+        repeat: "monthly",
+        notes: "Fechamento da carteira de novembro com rentabilidade, PDD e inadimplência.",
+        checklist: [
+          { text: "Conferir cota de fechamento", done: true },
+          { text: "Gerar lâmina em PDF", done: false },
+          { text: "Disparar e-mail para base de cotistas", done: false },
+        ],
+      },
+      "conciliar-recebiveis-de-novembro": {
+        startDate: `${YEAR}-11-28`,
+        notes: "Bater extratos bancários com os arquivos de retorno CNAB 400.",
+        checklist: [
+          { text: "Importar retornos pendentes", done: true },
+          { text: "Tratar divergências de liquidação", done: false },
+        ],
+      },
+      "revisar-minuta-do-contrato-de-cessao": {
+        startDate: `${YEAR}-11-29`,
+        notes: "Checar cláusulas de recompra, coobrigação e conta escrow.",
+        checklist: [
+          { text: "Revisar anexos de elegibilidade", done: true },
+          { text: "Validar assinatura digital das partes", done: true },
+          { text: "Aprovação final do Jurídico", done: false },
+        ],
+      },
+      "facta": {
+        repeat: "daily",
+        notes: "Aguardando confirmação do responsável após alerta automático das 17h00.",
+        checklist: [
+          { text: "Confirmar se há operações após 17:30", done: false },
+          { text: "Registrar valor pendente na zeragem", done: false },
+        ],
+      },
+    };
+
+    function getCardMeta(el) {
+      if (CARD_META.has(el)) return CARD_META.get(el);
+      const seed = SEED_DETAILS[el.dataset.id] || {};
+      const isZer = el.closest(".board")?.id === "board-zeragem";
+      const meta = {
+        createdBy: el.dataset.owner,
+        updatedLabel: "Hoje",
+        startDate: seed.startDate || "",
+        dueDate: isZer ? "" : shortToIso(el.dataset.due),
+        repeat: seed.repeat || "none",
+        checklist: (seed.checklist || []).map((item) => ({ ...item })),
+        notes: seed.notes || "",
+        attachments: [],
+      };
+      CARD_META.set(el, meta);
+      return meta;
+    }
+
+    const cardDialog = $("#card-dialog");
+    const cdTitle = $("#cd-title");
+    const cdDoneBtn = $("#cd-done-btn");
+    const cdSub = $("#cd-sub");
+    const cdTagLabel = $("#cd-tag-label");
+    const cdTagSelect = $("#cd-tag-select");
+    const cdTagInput = $("#cd-tag-input");
+    const cdOwner = $("#cd-owner");
+    const cdOwnerAv = $("#cd-owner-av");
+    const cdStatus = $("#cd-status");
+    const cdStatusDot = $("#cd-status-dot");
+    const cdPrio = $("#cd-prio");
+    const cdPrioDot = $("#cd-prio-dot");
+    const cdStart = $("#cd-start");
+    const cdDue = $("#cd-due");
+    const cdRepeat = $("#cd-repeat");
+    const cdBucket = $("#cd-bucket");
+    const cdChecklist = $("#cd-checklist");
+    const cdChkCount = $("#cd-chk-count");
+    const cdChkNew = $("#cd-chk-new");
+    const cdNotes = $("#cd-notes");
+    const cdTabDetails = $("#cd-tab-details");
+    const cdTabFiles = $("#cd-tab-files");
+    const cdPanelDetails = $("#cd-panel-details");
+    const cdPanelFiles = $("#cd-panel-files");
+    const cdFileList = $("#cd-file-list");
+    const cdFilesCount = $("#cd-files-count");
+    const cdFileForm = $("#cd-file-form");
+
+    const AREAS = ["Comercial", "Produto", "Operações", "Jurídico"];
+    const STATUS_LABELS = {
+      tarefas: ["Não iniciado", "Em andamento", "Em revisão", "Concluído"],
+      zeragem: ["Operações pendentes", "Sem pendências", "Sem resposta"],
+    };
+    let activeCard = null;
+
+    function setCardTab(which) {
+      const isDetails = which === "details";
+      cdTabDetails.setAttribute("aria-selected", String(isDetails));
+      cdTabFiles.setAttribute("aria-selected", String(!isDetails));
+      cdPanelDetails.hidden = !isDetails;
+      cdPanelFiles.hidden = isDetails;
+    }
+    cdTabDetails.addEventListener("click", () => setCardTab("details"));
+    cdTabFiles.addEventListener("click", () => setCardTab("files"));
+
+    function syncDoneVisual(colIndex) {
+      const doneCol = tab === "tarefas" ? 3 : 1;
+      const isDone = colIndex === doneCol;
+      cdDoneBtn.setAttribute("aria-pressed", String(isDone));
+      cdStatusDot.dataset.tone = isDone ? "done" : (tab === "zeragem" && colIndex === 0 ? "high" : colIndex > 0 ? "mid" : "open");
+    }
+
+    function renderChecklist(meta) {
+      const done = meta.checklist.filter((i) => i.done).length;
+      cdChkCount.textContent = meta.checklist.length ? `${done} de ${meta.checklist.length}` : "";
+      cdChecklist.innerHTML = meta.checklist.map((item, idx) =>
+        `<div class="cd-chk-row${item.done ? " is-done" : ""}" data-idx="${idx}">` +
+        `<button type="button" class="cd-chk-box" aria-pressed="${item.done}" aria-label="Alternar etapa">` +
+        `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>` +
+        `</button>` +
+        `<input type="text" class="cd-chk-text" value="${esc(item.text)}" maxlength="120" aria-label="Texto da etapa">` +
+        `<button type="button" class="cd-icon-btn cd-chk-del" aria-label="Remover etapa">` +
+        `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>` +
+        `</button></div>`
+      ).join("");
+    }
+
+    function renderFiles(meta) {
+      cdFilesCount.textContent = String(meta.attachments.length);
+      cdFilesCount.hidden = meta.attachments.length === 0;
+      if (!meta.attachments.length) {
+        cdFileList.innerHTML = '<p class="cd-empty-files">Nenhum anexo adicionado a este card.</p>';
+        return;
+      }
+      cdFileList.innerHTML = meta.attachments.map((f, idx) => {
+        const safeUrl = /^https?:\/\//i.test(f.url) ? f.url : "";
+        return `<div class="cd-file-item" data-idx="${idx}">` +
+          `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>` +
+          `<div class="cd-file-info"><div class="cd-file-name">${esc(f.name)}</div>` +
+          (safeUrl ? `<div class="cd-file-meta"><a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--tag)">${esc(safeUrl)}</a></div>` : "") +
+          `</div>` +
+          `<button type="button" class="cd-icon-btn cd-file-del" aria-label="Remover anexo">` +
+          `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>` +
+          `</button></div>`;
+      }).join("");
+    }
+
+    function openCardDialog(el) {
+      activeCard = el;
+      const view = VIEWS[tab];
+      const meta = getCardMeta(el);
+      const col = el.closest(".col");
+      const cols = [...col.parentElement.children];
+      const colIndex = cols.indexOf(col);
+
+      $("#cd-crumb").textContent = `${view.title} · ${col.querySelector(".ch b").textContent}`;
+      cdTitle.value = el.querySelector(".t").textContent;
+      cdSub.textContent = `Criado por ${meta.createdBy} · Última alteração: ${meta.updatedLabel}`;
+
+      const tagText = el.querySelector(".tag").textContent;
+      if (tab === "tarefas") {
+        cdTagLabel.textContent = "Área";
+        const opts = AREAS.includes(tagText) ? AREAS : [tagText, ...AREAS];
+        cdTagSelect.innerHTML = opts.map((a) => `<option>${esc(a)}</option>`).join("");
+        cdTagSelect.value = tagText;
+        cdTagSelect.hidden = false;
+        cdTagInput.hidden = true;
+      } else {
+        cdTagLabel.textContent = "Situação / Valor";
+        cdTagInput.value = tagText;
+        cdTagSelect.hidden = true;
+        cdTagInput.hidden = false;
+      }
+
+      cdOwner.value = el.dataset.owner;
+      cdOwnerAv.textContent = initials(el.dataset.owner);
+
+      cdStatus.innerHTML = STATUS_LABELS[tab].map((lbl, i) => `<option value="${i}">${lbl}</option>`).join("");
+      cdStatus.value = String(colIndex);
+      cdBucket.innerHTML = view.columns.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+      cdBucket.value = String(colIndex);
+      syncDoneVisual(colIndex);
+
+      cdPrio.value = el.dataset.prio || "mid";
+      cdPrio.disabled = tab === "zeragem";
+      cdPrioDot.dataset.tone = cdPrio.value;
+
+      cdStart.value = meta.startDate;
+      cdDue.value = meta.dueDate;
+      cdRepeat.value = meta.repeat;
+
+      renderChecklist(meta);
+      cdNotes.innerHTML = meta.notes;
+      renderFiles(meta);
+      cdChkNew.value = "";
+      setCardTab("details");
+      cardDialog.showModal();
+    }
+
+    function touchMeta() {
+      if (!activeCard) return null;
+      const meta = getCardMeta(activeCard);
+      meta.updatedLabel = "Agora mesmo";
+      cdSub.textContent = `Criado por ${meta.createdBy} · Última alteração: ${meta.updatedLabel}`;
+      return meta;
+    }
+
+    function moveActiveCardToCol(colIndex) {
+      if (!activeCard) return;
+      const board = VIEWS[tab].board;
+      const targetCol = board.children[colIndex];
+      if (!targetCol) return;
+      if (activeCard.closest(".col") !== targetCol) {
+        targetCol.querySelector(".list").prepend(activeCard);
+      }
+      cdStatus.value = String(colIndex);
+      cdBucket.value = String(colIndex);
+      $("#cd-crumb").textContent = `${VIEWS[tab].title} · ${targetCol.querySelector(".ch b").textContent}`;
+      syncDoneVisual(colIndex);
+      update();
+      cdPrio.value = activeCard.dataset.prio || "mid";
+      cdPrioDot.dataset.tone = cdPrio.value;
+      applyFilters();
+      touchMeta();
+    }
+
+    cdTitle.addEventListener("input", () => {
+      if (!activeCard) return;
+      const v = cdTitle.value.trim();
+      if (v) activeCard.querySelector(".t").textContent = v;
+      touchMeta();
+      applyFilters();
+    });
+
+    cdDoneBtn.addEventListener("click", () => {
+      if (!activeCard) return;
+      const meta = getCardMeta(activeCard);
+      const col = activeCard.closest(".col");
+      const curIdx = [...col.parentElement.children].indexOf(col);
+      const doneIdx = tab === "tarefas" ? 3 : 1;
+      if (curIdx === doneIdx) {
+        moveActiveCardToCol(meta.prevCol !== undefined && meta.prevCol !== doneIdx ? meta.prevCol : 0);
+      } else {
+        meta.prevCol = curIdx;
+        moveActiveCardToCol(doneIdx);
+      }
+    });
+
+    cdTagSelect.addEventListener("change", () => {
+      if (!activeCard) return;
+      activeCard.querySelector(".tag").textContent = cdTagSelect.value;
+      touchMeta();
+    });
+    cdTagInput.addEventListener("input", () => {
+      if (!activeCard) return;
+      activeCard.querySelector(".tag").textContent = cdTagInput.value.trim() || "—";
+      touchMeta();
+    });
+
+    cdOwner.addEventListener("change", () => {
+      if (!activeCard) return;
+      activeCard.dataset.owner = cdOwner.value;
+      activeCard.querySelector(".av").textContent = initials(cdOwner.value);
+      cdOwnerAv.textContent = initials(cdOwner.value);
+      touchMeta();
+      applyFilters();
+    });
+
+    cdStatus.addEventListener("change", () => moveActiveCardToCol(+cdStatus.value));
+    cdBucket.addEventListener("change", () => moveActiveCardToCol(+cdBucket.value));
+
+    cdPrio.addEventListener("change", () => {
+      if (!activeCard || tab === "zeragem") return;
+      activeCard.dataset.prio = cdPrio.value;
+      cdPrioDot.dataset.tone = cdPrio.value;
+      touchMeta();
+    });
+
+    cdStart.addEventListener("change", () => {
+      const meta = touchMeta();
+      if (meta) meta.startDate = cdStart.value;
+    });
+
+    cdDue.addEventListener("change", () => {
+      const meta = touchMeta();
+      if (!meta || !activeCard) return;
+      meta.dueDate = cdDue.value;
+      if (tab === "tarefas") {
+        const due = parseDue(cdDue.value);
+        activeCard.dataset.due = due.label;
+        activeCard.toggleAttribute("data-late", due.late);
+        update();
+      }
+    });
+
+    cdRepeat.addEventListener("change", () => {
+      const meta = touchMeta();
+      if (meta) meta.repeat = cdRepeat.value;
+    });
+
+    cdChkNew.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const text = cdChkNew.value.trim();
+      if (!text || !activeCard) return;
+      const meta = touchMeta();
+      meta.checklist.push({ text, done: false });
+      cdChkNew.value = "";
+      renderChecklist(meta);
+    });
+
+    cdChecklist.addEventListener("click", (e) => {
+      const row = e.target.closest(".cd-chk-row");
+      if (!row || !activeCard) return;
+      const idx = +row.dataset.idx;
+      const meta = getCardMeta(activeCard);
+      if (e.target.closest(".cd-chk-box")) {
+        meta.checklist[idx].done = !meta.checklist[idx].done;
+        touchMeta();
+        renderChecklist(meta);
+      } else if (e.target.closest(".cd-chk-del")) {
+        meta.checklist.splice(idx, 1);
+        touchMeta();
+        renderChecklist(meta);
+      }
+    });
+
+    cdChecklist.addEventListener("input", (e) => {
+      const input = e.target.closest(".cd-chk-text");
+      if (!input || !activeCard) return;
+      const idx = +input.closest(".cd-chk-row").dataset.idx;
+      const meta = touchMeta();
+      meta.checklist[idx].text = input.value;
+    });
+
+    $$(".cd-tool").forEach((btn) => {
+      btn.addEventListener("mousedown", (e) => e.preventDefault());
+      btn.addEventListener("click", () => {
+        cdNotes.focus();
+        document.execCommand(btn.dataset.cmd, false, null);
+        const meta = touchMeta();
+        if (meta) meta.notes = cdNotes.innerHTML;
+      });
+    });
+
+    cdNotes.addEventListener("input", () => {
+      if (!cdNotes.textContent.trim() && !cdNotes.querySelector("li")) cdNotes.innerHTML = "";
+      const meta = touchMeta();
+      if (meta) meta.notes = cdNotes.innerHTML;
+    });
+
+    cdFileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!activeCard) return;
+      const f = Object.fromEntries(new FormData(cdFileForm));
+      const meta = touchMeta();
+      meta.attachments.push({ name: f.name.trim(), url: (f.url || "").trim() });
+      cdFileForm.reset();
+      renderFiles(meta);
+    });
+
+    cdFileList.addEventListener("click", (e) => {
+      const del = e.target.closest(".cd-file-del");
+      if (!del || !activeCard) return;
+      const idx = +del.closest(".cd-file-item").dataset.idx;
+      const meta = touchMeta();
+      meta.attachments.splice(idx, 1);
+      renderFiles(meta);
     });
 
     /* ===== Zeragem das 17h (simulação) ===== */
@@ -1167,6 +2306,8 @@
       facta.dataset.due = due;
       facta.toggleAttribute("data-late", late);
       VIEWS.zeragem.board.children[colIndex].querySelector(".list").prepend(facta);
+      const meta = getCardMeta(facta);
+      meta.updatedLabel = "Atualizado às 17h";
     }
 
     zerForm.addEventListener("submit", (e) => {

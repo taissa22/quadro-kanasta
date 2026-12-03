@@ -397,11 +397,15 @@
       border-radius: 9px;
       background: var(--card);
       box-shadow: 0 1px 2px rgba(25, 60, 50, .14);
-      cursor: pointer;
+      cursor: grab;
       user-select: none;
       -webkit-user-select: none;
       -webkit-user-drag: none;
       touch-action: pan-y
+    }
+
+    #board-tarefas .card {
+      cursor: pointer
     }
 
     .card[data-prio=high] {
@@ -783,8 +787,7 @@
       font-size: 13px
     }
 
-    .cd-inline-select,
-    .cd-inline-input {
+    .cd-inline-select {
       height: 30px;
       padding: 0 10px;
       border: 1px solid transparent;
@@ -794,8 +797,7 @@
       font: 500 13px var(--f-display)
     }
 
-    .cd-inline-select:hover,
-    .cd-inline-input:hover {
+    .cd-inline-select:hover {
       border-color: var(--line)
     }
 
@@ -1383,9 +1385,8 @@
               <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
               <line x1="7" y1="7" x2="7.01" y2="7" />
             </svg>
-            <span class="cd-meta-label" id="cd-tag-label">Rótulo</span>
-            <select class="cd-inline-select" id="cd-tag-select" aria-label="Área ou rótulo"></select>
-            <input type="text" class="cd-inline-input" id="cd-tag-input" aria-label="Valor ou status da carteira" hidden>
+            <span class="cd-meta-label">Área</span>
+            <select class="cd-inline-select" id="cd-tag-select" aria-label="Área"></select>
           </div>
           <div class="cd-meta-row">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -1787,17 +1788,17 @@
     addEventListener("pointercancel", endDrag);
     document.addEventListener("touchmove", (e) => { if (drag?.active) e.preventDefault(); }, { passive: false });
 
-    /* teclado: Enter/Espaço abre detalhes; Alt + setas move o card focado */
+    /* teclado: Enter/Espaço abre detalhes (só em Tarefas); Alt + setas move o card focado */
     main.addEventListener("click", (e) => {
-      if (justDragged) return;
-      const el = e.target.closest(".card");
+      if (justDragged || tab !== "tarefas") return;
+      const el = e.target.closest("#board-tarefas .card");
       if (el) openCardDialog(el);
     });
 
     main.addEventListener("keydown", (e) => {
       const el = e.target.closest(".card");
       if (!el) return;
-      if (!e.altKey && (e.key === "Enter" || e.key === " ")) {
+      if (!e.altKey && tab === "tarefas" && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
         openCardDialog(el);
         return;
@@ -1917,25 +1918,16 @@
           { text: "Aprovação final do Jurídico", done: false },
         ],
       },
-      "facta": {
-        repeat: "daily",
-        notes: "Aguardando confirmação do responsável após alerta automático das 17h00.",
-        checklist: [
-          { text: "Confirmar se há operações após 17:30", done: false },
-          { text: "Registrar valor pendente na zeragem", done: false },
-        ],
-      },
     };
 
     function getCardMeta(el) {
       if (CARD_META.has(el)) return CARD_META.get(el);
       const seed = SEED_DETAILS[el.dataset.id] || {};
-      const isZer = el.closest(".board")?.id === "board-zeragem";
       const meta = {
         createdBy: el.dataset.owner,
         updatedLabel: "Hoje",
         startDate: seed.startDate || "",
-        dueDate: isZer ? "" : shortToIso(el.dataset.due),
+        dueDate: shortToIso(el.dataset.due),
         repeat: seed.repeat || "none",
         checklist: (seed.checklist || []).map((item) => ({ ...item })),
         notes: seed.notes || "",
@@ -1949,9 +1941,7 @@
     const cdTitle = $("#cd-title");
     const cdDoneBtn = $("#cd-done-btn");
     const cdSub = $("#cd-sub");
-    const cdTagLabel = $("#cd-tag-label");
     const cdTagSelect = $("#cd-tag-select");
-    const cdTagInput = $("#cd-tag-input");
     const cdOwner = $("#cd-owner");
     const cdOwnerAv = $("#cd-owner-av");
     const cdStatus = $("#cd-status");
@@ -1975,10 +1965,7 @@
     const cdFileForm = $("#cd-file-form");
 
     const AREAS = ["Comercial", "Produto", "Operações", "Jurídico"];
-    const STATUS_LABELS = {
-      tarefas: ["Não iniciado", "Em andamento", "Em revisão", "Concluído"],
-      zeragem: ["Operações pendentes", "Sem pendências", "Sem resposta"],
-    };
+    const STATUS_LABELS = ["Não iniciado", "Em andamento", "Em revisão", "Concluído"];
     let activeCard = null;
 
     function setCardTab(which) {
@@ -1992,10 +1979,9 @@
     cdTabFiles.addEventListener("click", () => setCardTab("files"));
 
     function syncDoneVisual(colIndex) {
-      const doneCol = tab === "tarefas" ? 3 : 1;
-      const isDone = colIndex === doneCol;
+      const isDone = colIndex === 3;
       cdDoneBtn.setAttribute("aria-pressed", String(isDone));
-      cdStatusDot.dataset.tone = isDone ? "done" : (tab === "zeragem" && colIndex === 0 ? "high" : colIndex > 0 ? "mid" : "open");
+      cdStatusDot.dataset.tone = isDone ? "done" : (colIndex > 0 ? "mid" : "open");
     }
 
     function renderChecklist(meta) {
@@ -2035,7 +2021,7 @@
 
     function openCardDialog(el) {
       activeCard = el;
-      const view = VIEWS[tab];
+      const view = VIEWS.tarefas;
       const meta = getCardMeta(el);
       const col = el.closest(".col");
       const cols = [...col.parentElement.children];
@@ -2046,31 +2032,20 @@
       cdSub.textContent = `Criado por ${meta.createdBy} · Última alteração: ${meta.updatedLabel}`;
 
       const tagText = el.querySelector(".tag").textContent;
-      if (tab === "tarefas") {
-        cdTagLabel.textContent = "Área";
-        const opts = AREAS.includes(tagText) ? AREAS : [tagText, ...AREAS];
-        cdTagSelect.innerHTML = opts.map((a) => `<option>${esc(a)}</option>`).join("");
-        cdTagSelect.value = tagText;
-        cdTagSelect.hidden = false;
-        cdTagInput.hidden = true;
-      } else {
-        cdTagLabel.textContent = "Situação / Valor";
-        cdTagInput.value = tagText;
-        cdTagSelect.hidden = true;
-        cdTagInput.hidden = false;
-      }
+      const opts = AREAS.includes(tagText) ? AREAS : [tagText, ...AREAS];
+      cdTagSelect.innerHTML = opts.map((a) => `<option>${esc(a)}</option>`).join("");
+      cdTagSelect.value = tagText;
 
       cdOwner.value = el.dataset.owner;
       cdOwnerAv.textContent = initials(el.dataset.owner);
 
-      cdStatus.innerHTML = STATUS_LABELS[tab].map((lbl, i) => `<option value="${i}">${lbl}</option>`).join("");
+      cdStatus.innerHTML = STATUS_LABELS.map((lbl, i) => `<option value="${i}">${lbl}</option>`).join("");
       cdStatus.value = String(colIndex);
       cdBucket.innerHTML = view.columns.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
       cdBucket.value = String(colIndex);
       syncDoneVisual(colIndex);
 
       cdPrio.value = el.dataset.prio || "mid";
-      cdPrio.disabled = tab === "zeragem";
       cdPrioDot.dataset.tone = cdPrio.value;
 
       cdStart.value = meta.startDate;
@@ -2095,7 +2070,7 @@
 
     function moveActiveCardToCol(colIndex) {
       if (!activeCard) return;
-      const board = VIEWS[tab].board;
+      const board = VIEWS.tarefas.board;
       const targetCol = board.children[colIndex];
       if (!targetCol) return;
       if (activeCard.closest(".col") !== targetCol) {
@@ -2103,11 +2078,9 @@
       }
       cdStatus.value = String(colIndex);
       cdBucket.value = String(colIndex);
-      $("#cd-crumb").textContent = `${VIEWS[tab].title} · ${targetCol.querySelector(".ch b").textContent}`;
+      $("#cd-crumb").textContent = `${VIEWS.tarefas.title} · ${targetCol.querySelector(".ch b").textContent}`;
       syncDoneVisual(colIndex);
       update();
-      cdPrio.value = activeCard.dataset.prio || "mid";
-      cdPrioDot.dataset.tone = cdPrio.value;
       applyFilters();
       touchMeta();
     }
@@ -2125,23 +2098,17 @@
       const meta = getCardMeta(activeCard);
       const col = activeCard.closest(".col");
       const curIdx = [...col.parentElement.children].indexOf(col);
-      const doneIdx = tab === "tarefas" ? 3 : 1;
-      if (curIdx === doneIdx) {
-        moveActiveCardToCol(meta.prevCol !== undefined && meta.prevCol !== doneIdx ? meta.prevCol : 0);
+      if (curIdx === 3) {
+        moveActiveCardToCol(meta.prevCol !== undefined && meta.prevCol !== 3 ? meta.prevCol : 0);
       } else {
         meta.prevCol = curIdx;
-        moveActiveCardToCol(doneIdx);
+        moveActiveCardToCol(3);
       }
     });
 
     cdTagSelect.addEventListener("change", () => {
       if (!activeCard) return;
       activeCard.querySelector(".tag").textContent = cdTagSelect.value;
-      touchMeta();
-    });
-    cdTagInput.addEventListener("input", () => {
-      if (!activeCard) return;
-      activeCard.querySelector(".tag").textContent = cdTagInput.value.trim() || "—";
       touchMeta();
     });
 
@@ -2158,7 +2125,7 @@
     cdBucket.addEventListener("change", () => moveActiveCardToCol(+cdBucket.value));
 
     cdPrio.addEventListener("change", () => {
-      if (!activeCard || tab === "zeragem") return;
+      if (!activeCard) return;
       activeCard.dataset.prio = cdPrio.value;
       cdPrioDot.dataset.tone = cdPrio.value;
       touchMeta();
@@ -2173,12 +2140,10 @@
       const meta = touchMeta();
       if (!meta || !activeCard) return;
       meta.dueDate = cdDue.value;
-      if (tab === "tarefas") {
-        const due = parseDue(cdDue.value);
-        activeCard.dataset.due = due.label;
-        activeCard.toggleAttribute("data-late", due.late);
-        update();
-      }
+      const due = parseDue(cdDue.value);
+      activeCard.dataset.due = due.label;
+      activeCard.toggleAttribute("data-late", due.late);
+      update();
     });
 
     cdRepeat.addEventListener("change", () => {
@@ -2306,8 +2271,6 @@
       facta.dataset.due = due;
       facta.toggleAttribute("data-late", late);
       VIEWS.zeragem.board.children[colIndex].querySelector(".list").prepend(facta);
-      const meta = getCardMeta(facta);
-      meta.updatedLabel = "Atualizado às 17h";
     }
 
     zerForm.addEventListener("submit", (e) => {
